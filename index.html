@@ -1,0 +1,1240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b14">
+
+    <title>Deadwood Escape | RPG</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div id="app">
+
+        <div id="environment"></div>
+        <div id="particles"></div>
+        <div class="vignette"></div>
+
+        <section id="intro" class="screen active">
+
+            <div class="intro-content">
+
+                <div class="studio-emblem">
+                    <div class="emblem-ring"></div>
+                    <div class="emblem-ring inner"></div>
+                    <span>⚔</span>
+                </div>
+
+                <p class="eyebrow">
+                    AN ORIGINAL ADVENTURE
+                </p>
+
+                <h2 class="studio-name">
+                    DEADWOOD
+                    <span>STUDIOS</span>
+                </h2>
+
+                <div class="intro-progress">
+                    <div id="introBar"></div>
+                </div>
+
+                <p class="loading-caption">
+                    Awakening the ancient world...
+                </p>
+
+                <button class="skip-button"
+                        onclick="openScreen('story')">
+                    SKIP INTRO »
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="story" class="screen">
+
+            <div class="story-content">
+
+                <div class="story-symbol">✧</div>
+
+                <p class="eyebrow">
+                    THE BEGINNING
+                </p>
+
+                <h1 class="story-heading">
+                    Every legend begins<br>
+                    with a choice.
+                </h1>
+
+                <div class="gold-divider"></div>
+
+                <p id="storyText"></p>
+
+                <button class="gold-button"
+                        onclick="openScreen('menu')">
+                    ENTER THE WORLD
+                    <span>➜</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="menu" class="screen">
+
+            <div class="menu-layout">
+
+                <div class="menu-left">
+
+                    <div class="game-brand">
+
+                        <div class="brand-symbol">⚔</div>
+
+                        <p class="eyebrow">
+                            A FANTASY ROLE-PLAYING GAME
+                        </p>
+
+                        <h1 class="game-title">
+                            DEADWOOD
+                        </h1>
+
+                        <h2 class="game-subtitle">
+                            ESCAPE
+                        </h2>
+
+                        <div class="gold-divider"></div>
+
+                        <p class="game-tagline">
+                            Two worlds. One adventure.
+                        </p>
+
+                    </div>
+
+                    <div class="menu-buttons">
+
+                        <button class="game-button primary"
+                                onclick="openScreen('maps')">
+
+                            <span class="button-icon">⚔</span>
+                            <span>NEW GAME</span>
+                            <span class="arrow">›</span>
+
+                        </button>
+
+                        <button class="game-button"
+                                id="continueButton"
+                                onclick="continueGame()">
+
+                            <span class="button-icon">▶</span>
+                            <span>REPLAY LAST REALM</span>
+                            <span class="arrow">›</span>
+
+                        </button>
+
+                        <button class="game-button"
+                                onclick="openScreen('settings')">
+
+                            <span class="button-icon">⚙</span>
+                            <span>SETTINGS</span>
+                            <span class="arrow">›</span>
+
+                        </button>
+
+                        <button class="game-button"
+                                onclick="openScreen('controls')">
+
+                            <span class="button-icon">◇</span>
+                            <span>HOW TO PLAY</span>
+                            <span class="arrow">›</span>
+
+                        </button>
+
+                        <button class="game-button"
+                                onclick="openScreen('credits')">
+
+                            <span class="button-icon">✦</span>
+                            <span>CREDITS</span>
+                            <span class="arrow">›</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="menu-right">
+
+                    <div class="world-orbit">
+
+                        <div class="orbit-ring ring-one"></div>
+                        <div class="orbit-ring ring-two"></div>
+                        <div class="orbit-ring ring-three"></div>
+
+                        <div class="world-preview forest-preview">
+
+                            <img src="forest_map_1.png"
+                                 alt="Emerald Forest">
+
+                        </div>
+
+                        <div class="world-preview dungeon-preview">
+
+                            <img src="world_map_1.png"
+                                 alt="Mystic Dungeon">
+
+                        </div>
+
+                        <div class="portal-core">✧</div>
+
+                    </div>
+
+                    <div class="world-caption">
+
+                        <span class="status-dot"></span>
+
+                        TWO REALMS AVAILABLE
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-bar">
+
+                <span>
+                    DEADWOOD ESCAPE · 2D RPG
+                </span>
+
+                <button class="text-button"
+                        onclick="toggleFullscreen()">
+
+                    ⛶ FULLSCREEN
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="maps" class="screen">
+
+            <div class="screen-header">
+
+                <button class="back-button"
+                        onclick="openScreen('menu')">
+
+                    ← BACK
+
+                </button>
+
+                <p class="eyebrow">
+                    YOUR JOURNEY AWAITS
+                </p>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h1>Choose Your Realm</h1>
+
+                <p>
+                    Select the world where your adventure begins.
+                </p>
+
+            </div>
+
+            <div class="map-selection">
+
+                <button class="map-card forest-card"
+                        id="forestCard"
+                        onclick="selectMap(1)">
+
+                    <div class="map-image">
+
+                        <img src="forest_map_1.png"
+                             alt="Emerald Forest map">
+
+                        <span class="realm-number">
+                            REALM 01
+                        </span>
+
+                        <span class="selection-check">✓</span>
+
+                        <div class="map-image-overlay"></div>
+
+                    </div>
+
+                    <div class="map-information">
+
+                        <span class="realm-icon">♧</span>
+
+                        <h2>Emerald Forest</h2>
+
+                        <p>
+                            Explore green landscapes, ancient
+                            pathways and hidden secrets within
+                            the mysterious wilderness.
+                        </p>
+
+                        <div class="map-tags">
+
+                            <span>EXPLORATION</span>
+                            <span>FOREST</span>
+                            <span>2D RPG</span>
+
+                        </div>
+
+                        <div class="realm-objective">
+
+                            <span>⚔</span>
+
+                            Defeat 25 enemies to conquer the forest.
+
+                        </div>
+
+                        <div class="select-label">
+
+                            SELECT REALM ➜
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+                <button class="map-card dungeon-card"
+                        id="dungeonCard"
+                        onclick="selectMap(2)">
+
+                    <div class="map-image">
+
+                        <img src="world_map_1.png"
+                             alt="Mystic Dungeon map">
+
+                        <span class="realm-number">
+                            REALM 02
+                        </span>
+
+                        <span class="selection-check">✓</span>
+
+                        <div class="map-image-overlay"></div>
+
+                    </div>
+
+                    <div class="map-information">
+
+                        <span class="realm-icon">✧</span>
+
+                        <h2>Mystic Dungeon</h2>
+
+                        <p>
+                            Enter an ancient underground realm
+                            filled with magical portals, mysterious
+                            chambers and forgotten secrets.
+                        </p>
+
+                        <div class="map-tags">
+
+                            <span>MYSTERY</span>
+                            <span>DUNGEON</span>
+                            <span>2D RPG</span>
+
+                        </div>
+
+                        <div class="realm-objective">
+
+                            <span>⚔</span>
+
+                            Defeat 25 enemies to conquer the dungeon.
+
+                        </div>
+
+                        <div class="select-label">
+
+                            SELECT REALM ➜
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+            <div class="launch-panel">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SELECTED REALM
+                    </p>
+
+                    <h3 id="selectedRealm">
+                        Choose a realm
+                    </h3>
+
+                </div>
+
+                <button id="launchButton"
+                        class="gold-button"
+                        onclick="launchGame()"
+                        disabled>
+
+                    ⚔ START ADVENTURE
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="settings" class="screen">
+
+            <div class="screen-header">
+
+                <button class="back-button"
+                        onclick="openScreen('menu')">
+
+                    ← BACK
+
+                </button>
+
+                <p class="eyebrow">
+                    GAME CONFIGURATION
+                </p>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h1>Settings</h1>
+
+                <p>
+                    Personalise your game experience.
+                </p>
+
+            </div>
+
+            <div class="settings-panel">
+
+                <h3>Audio Settings</h3>
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h4>Interface Volume</h4>
+
+                        <p>
+                            Adjust application menu sound effects.
+                        </p>
+
+                    </div>
+
+                    <div class="range-control">
+
+                        <input type="range"
+                               id="volume"
+                               min="0"
+                               max="100"
+                               value="60">
+
+                        <span id="volumeValue">60%</span>
+
+                    </div>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h4>Menu Sound Effects</h4>
+
+                        <p>
+                            Enable interactive button sounds.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox"
+                               id="soundEnabled"
+                               checked>
+
+                        <span class="switch-slider"></span>
+
+                    </label>
+
+                </div>
+
+                <h3>Display Settings</h3>
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h4>Interface Brightness</h4>
+
+                        <p>
+                            Adjust the application menu environment.
+                        </p>
+
+                    </div>
+
+                    <div class="range-control">
+
+                        <input type="range"
+                               id="brightness"
+                               min="60"
+                               max="140"
+                               value="100">
+
+                        <span id="brightnessValue">100%</span>
+
+                    </div>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h4>Visual Effects</h4>
+
+                        <p>
+                            Enable magical particles and menu animations.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox"
+                               id="effectsEnabled"
+                               checked>
+
+                        <span class="switch-slider"></span>
+
+                    </label>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h4>Fullscreen Mode</h4>
+
+                        <p>
+                            Enjoy an immersive game display.
+                        </p>
+
+                    </div>
+
+                    <button class="small-button"
+                            onclick="toggleFullscreen()">
+
+                        TOGGLE
+
+                    </button>
+
+                </div>
+
+                <div class="settings-actions">
+
+                    <button class="small-button"
+                            onclick="resetSettings()">
+
+                        RESET DEFAULTS
+
+                    </button>
+
+                    <button class="gold-button"
+                            onclick="saveSettings()">
+
+                        SAVE SETTINGS
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="controls" class="screen">
+
+            <div class="screen-header">
+
+                <button class="back-button"
+                        onclick="openScreen('menu')">
+
+                    ← BACK
+
+                </button>
+
+                <p class="eyebrow">
+                    ADVENTURE GUIDE
+                </p>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h1>How to Play</h1>
+
+                <p>
+                    Learn the basics before entering the realm.
+                </p>
+
+            </div>
+
+            <div class="controls-panel">
+
+                <div class="control-item">
+
+                    <div class="keyboard">
+
+                        <kbd>W</kbd>
+
+                        <div>
+
+                            <kbd>A</kbd>
+                            <kbd>S</kbd>
+                            <kbd>D</kbd>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Movement</h3>
+
+                        <p>
+                            Move your hero through the game environment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="control-item">
+
+                    <div class="keyboard">
+
+                        <kbd>↑</kbd>
+
+                        <div>
+
+                            <kbd>←</kbd>
+                            <kbd>↓</kbd>
+                            <kbd>→</kbd>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Alternative Movement</h3>
+
+                        <p>
+                            Navigate using the arrow keys if enabled
+                            in the game.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="control-item">
+
+                    <kbd class="wide-key">SPACE</kbd>
+
+                    <div>
+
+                        <h3>Attack / Action</h3>
+
+                        <p>
+                            Perform your character's configured action
+                            and defeat enemies.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="control-item">
+
+                    <span class="rule-icon">☰</span>
+
+                    <div>
+
+                        <h3>Application Menu</h3>
+
+                        <p>
+                            Use the menu button above the game to
+                            access application options.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="mission-rules">
+
+                    <h3>⚔ Mission Objectives</h3>
+
+                    <div class="control-item">
+
+                        <span class="rule-icon">🏆</span>
+
+                        <div>
+
+                            <h3>Victory Condition</h3>
+
+                            <p>
+                                Defeat 25 enemies within your selected
+                                realm to win the game.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-item">
+
+                        <span class="rule-icon">♥</span>
+
+                        <div>
+
+                            <h3>Health System</h3>
+
+                            <p>
+                                Your hero begins with six health points.
+                                Protect your health throughout the battle.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-item">
+
+                        <span class="rule-icon">☠</span>
+
+                        <div>
+
+                            <h3>Defeat Condition</h3>
+
+                            <p>
+                                If your health reaches zero,
+                                your adventure ends.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-item">
+
+                        <span class="rule-icon">✦</span>
+
+                        <div>
+
+                            <h3>Scoring System</h3>
+
+                            <p>
+                                Earn 100 points for every enemy defeated,
+                                500 bonus points for victory and 100 points
+                                for each remaining health point on victory.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="control-item">
+
+                        <span class="rule-icon">♛</span>
+
+                        <div>
+
+                            <h3>Personal Records</h3>
+
+                            <p>
+                                Complete battles, improve your score
+                                and achieve the legendary rank.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="guide-note">
+
+                    Explore carefully, discover hidden areas,
+                    collect available rewards and protect your hero.
+                    All character controls are managed by the Godot game.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="credits" class="screen">
+
+            <div class="screen-header">
+
+                <button class="back-button"
+                        onclick="openScreen('menu')">
+
+                    ← BACK
+
+                </button>
+
+            </div>
+
+            <div class="credits-panel">
+
+                <div class="brand-symbol">⚔</div>
+
+                <h1>Deadwood Escape</h1>
+
+                <p class="eyebrow">
+                    GAME DEVELOPMENT
+                </p>
+
+                <div class="gold-divider"></div>
+
+                <h3>Game Engine</h3>
+
+                <p>Godot Engine</p>
+
+                <h3>Application Interface</h3>
+
+                <p>HTML · CSS · JavaScript</p>
+
+                <h3>Game Environments</h3>
+
+                <p>
+                    Emerald Forest &amp; Mystic Dungeon
+                </p>
+
+                <h3>Game Genre</h3>
+
+                <p>
+                    2D Fantasy Role-Playing Adventure
+                </p>
+
+                <h3>Game Objective</h3>
+
+                <p>
+                    Survival, exploration and defeating
+                    25 enemies in each realm.
+                </p>
+
+                <button class="gold-button"
+                        onclick="openScreen('menu')">
+
+                    RETURN TO MAIN MENU
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="loading" class="screen">
+
+            <div class="loading-content">
+
+                <div class="loading-portal">
+
+                    <div></div>
+                    <div></div>
+                    <span>✧</span>
+
+                </div>
+
+                <p class="eyebrow">
+                    ENTERING THE REALM
+                </p>
+
+                <h1 id="loadingRealm">
+                    Emerald Forest
+                </h1>
+
+                <p id="loadingMessage">
+                    Preparing your adventure...
+                </p>
+
+                <div class="loading-track">
+
+                    <div id="gameProgress"></div>
+
+                </div>
+
+                <h3 id="loadingPercent">0%</h3>
+
+                <div class="loading-mission">
+
+                    <span>⚔</span>
+
+                    <p>
+                        MISSION: DEFEAT 25 ENEMIES
+                    </p>
+
+                    <small>
+                        Stay alive. Fight bravely. Conquer the realm.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="game" class="screen">
+
+            <div class="game-toolbar">
+
+                <button class="small-button"
+                        onclick="pauseGame()">
+
+                    ☰ MENU
+
+                </button>
+
+                <div class="playing-realm">
+
+                    <span class="status-dot"></span>
+
+                    <span id="playingRealm"></span>
+
+                </div>
+
+                <div class="game-mission">
+
+                    <span>⚔</span>
+
+                    <span>OBJECTIVE: 25 KILLS</span>
+
+                </div>
+
+                <button class="small-button"
+                        onclick="toggleFullscreen()">
+
+                    ⛶
+
+                </button>
+
+            </div>
+
+            <iframe
+                id="gameFrame"
+                title="Deadwood Escape"
+                tabindex="0"
+                allowfullscreen>
+            </iframe>
+
+        </section>
+
+        <section id="results"
+                 class="screen result-screen">
+
+            <div class="result-background"></div>
+
+            <div class="result-glow"></div>
+
+            <div class="result-container">
+
+                <div class="result-brand">
+
+                    DEADWOOD ESCAPE
+
+                    <span>ADVENTURE REPORT</span>
+
+                </div>
+
+                <div class="result-emblem"
+                     id="resultEmblem">
+
+                    <div class="result-ring"></div>
+
+                    <div class="result-ring second-ring"></div>
+
+                    <span id="resultIcon">🏆</span>
+
+                </div>
+
+                <p class="result-eyebrow"
+                   id="resultStatus">
+
+                    BATTLE COMPLETE
+
+                </p>
+
+                <h1 id="resultTitle"
+                    aria-live="polite">
+
+                    BATTLE RESULTS
+
+                </h1>
+
+                <p id="resultDescription">
+
+                    Your adventure has ended.
+
+                </p>
+
+                <div class="result-divider"></div>
+
+                <div class="result-realm">
+
+                    <span>REALM EXPLORED</span>
+
+                    <h3 id="resultRealm">
+
+                        Emerald Forest
+
+                    </h3>
+
+                </div>
+
+                <div class="result-statistics">
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">⚔</span>
+
+                        <h2 id="resultKills">0/25</h2>
+
+                        <p>ENEMIES DEFEATED</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">⌛</span>
+
+                        <h2 id="resultTime">00:00</h2>
+
+                        <p>SURVIVAL TIME</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">♥</span>
+
+                        <h2 id="resultHealth">0/6</h2>
+
+                        <p>REMAINING HEALTH</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">✦</span>
+
+                        <h2 id="resultScore">0</h2>
+
+                        <p>FINAL SCORE</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">🏆</span>
+
+                        <h2 id="resultBestScore">0</h2>
+
+                        <p>BEST SCORE</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">◇</span>
+
+                        <h2 id="resultCompletion">0%</h2>
+
+                        <p>MISSION COMPLETION</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">☠</span>
+
+                        <h2 id="resultRemaining">25</h2>
+
+                        <p>KILLS STILL REQUIRED</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">♛</span>
+
+                        <h2 id="resultRank">NOVICE</h2>
+
+                        <p>ADVENTURE RANK</p>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span class="stat-icon">⚑</span>
+
+                        <h2 id="resultBattles">0</h2>
+
+                        <p>TOTAL BATTLES</p>
+
+                    </div>
+
+                </div>
+
+                <div class="mission-progress">
+
+                    <div class="mission-progress-header">
+
+                        <span>MISSION PROGRESS</span>
+
+                        <span id="resultProgressText">
+
+                            0 / 25
+
+                        </span>
+
+                    </div>
+
+                    <div class="mission-progress-track">
+
+                        <div id="resultProgressBar"></div>
+
+                    </div>
+
+                </div>
+
+                <div id="resultRecord"
+                     class="result-record"
+                     hidden>
+
+                    ✦ NEW PERSONAL RECORD ✦
+
+                </div>
+
+                <div class="result-actions">
+
+                    <button class="result-button primary-result"
+                            onclick="replayBattle()">
+
+                        <span>↻</span>
+
+                        <span id="resultReplayText">
+
+                            PLAY AGAIN
+
+                        </span>
+
+                    </button>
+
+                    <button class="result-button"
+                            onclick="leaveBattle('maps')">
+
+                        ◇ CHANGE REALM
+
+                    </button>
+
+                    <button class="result-button"
+                            onclick="leaveBattle('menu')">
+
+                        ← MAIN MENU
+
+                    </button>
+
+                </div>
+
+                <div class="result-footer">
+
+                    <span>DEADWOOD STUDIOS</span>
+
+                    <span>EVERY BATTLE BUILDS A LEGEND</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div id="pauseOverlay"
+             class="pause-overlay">
+
+            <div class="pause-panel">
+
+                <div class="brand-symbol">⚔</div>
+
+                <p class="eyebrow">
+                    ADVENTURE MENU
+                </p>
+
+                <h1>Game Menu</h1>
+
+                <button class="game-button primary"
+                        onclick="resumeGame()">
+
+                    ▶ RESUME
+
+                </button>
+
+                <button class="game-button"
+                        onclick="restartGame()">
+
+                    ↻ RESTART REALM
+
+                </button>
+
+                <button class="game-button"
+                        onclick="returnToMaps()">
+
+                    ◇ CHANGE REALM
+
+                </button>
+
+                <button class="game-button"
+                        onclick="returnToMenu()">
+
+                    ← MAIN MENU
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="notification"
+             class="notification"
+             role="status"
+             aria-live="polite">
+        </div>
+
+    </div>
+
+</body>
+
+</html>
